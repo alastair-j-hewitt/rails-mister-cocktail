@@ -1,24 +1,24 @@
-# README
+# Rails Mister Cocktail
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Use Ruby 3.3.14, Bundler 2.5.22, PostgreSQL, Node.js and Yarn Classic 1.22.22. Sprockets serves the JavaScript and SCSS. The JavaScript manifest loads jQuery and the Bootstrap 4 bundle, including Popper, once.
 
-Things you may want to cover:
+## Local setup
 
-* Ruby version
+Use a local development database for these commands.
 
-* System dependencies
+```sh
+bundle install
+yarn install --frozen-lockfile --ignore-scripts
+```
 
-* Configuration
+Use a new, empty local database for this exercise. Load the checked-in schema with `bin/rails db:create db:schema:load` only on that empty database. Start `bin/rails server` and open `/cocktails/home`.
 
-* Database creation
+The historical schema and migrations define different columns and migration dates. Do not replay the migrations on top of that schema. Reconcile the intended model before using a persistent database. The separate `spec` submodule expects additional course features. Its old singular fixture setting is mapped to the current RSpec Rails setting in `test/support/course_fixtures.rb`.
 
-* Database initialization
+## Production assets
 
-* How to run the test suite
+Run the same locked installs before precompiling. Test locally with a disposable key.
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```sh
+RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bin/rails assets:precompile
+```
