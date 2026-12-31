@@ -9,5 +9,9 @@
   },
   "devDependencies": {
     "webpack-dev-server": "^3.4.1"
+  },
+  "resolutions": {
+    "**/serialize-javascript": "6.0.2",
+    "**/selfsigned/node-forge": "1.7.0"
   }
 }
